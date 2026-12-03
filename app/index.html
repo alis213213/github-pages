@@ -1524,7 +1524,7 @@ async function loadApps() {
 function visibleTargets() {
   if (isAndroidApp() && APPS) return TARGETS.filter(t => !t.pkg || APPS[t.pkg] || (t.pkg === 'com.whatsapp' && APPS['com.whatsapp.w4b'])).filter(t => t.id !== 'save');
   if (isNativeApp()) return TARGETS.filter(t => ['copy', 'wa', 'ig', 'sms', 'more'].indexOf(t.id) >= 0); // iPhone: sistem paylaşım menüsü
-  if (webFileShare()) return TARGETS.filter(t => ['copy', 'wa', 'wast', 'ig', 'sms', 'more'].indexOf(t.id) >= 0); // iPhone ana ekran / Safari
+  if (webFileShare()) return TARGETS.filter(t => ['copy', 'wa', 'wast', 'ig', 'sms', 'tg', 'more'].indexOf(t.id) >= 0); // iPhone ana ekran / Safari
   return TARGETS.filter(t => ['copy', 'wa', 'save'].concat(navigator.share ? ['more'] : []).indexOf(t.id) >= 0); // önizleme
 }
 async function studio(o) {
@@ -1586,6 +1586,7 @@ function stGoWeb(id, text) {
     if (id === 'sms') location.href = url; else window.open(url, '_blank', 'noopener');
     return;
   }
+  if (ST.as === 'link' && SITE_URL && id === 'more' && navigator.share) { navigator.share({ text: text }).catch(() => {}); return; }
   if (id === 'copy') {
     try { navigator.clipboard.writeText(text).then(() => toast('Kopyalandı'), () => copyFallback(text)); } catch (e) { copyFallback(text); }
     return;
