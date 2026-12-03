@@ -1524,7 +1524,7 @@ async function loadApps() {
 function visibleTargets() {
   if (isAndroidApp() && APPS) return TARGETS.filter(t => !t.pkg || APPS[t.pkg] || (t.pkg === 'com.whatsapp' && APPS['com.whatsapp.w4b'])).filter(t => t.id !== 'save');
   if (isNativeApp()) return TARGETS.filter(t => ['copy', 'wa', 'ig', 'sms', 'more'].indexOf(t.id) >= 0); // iPhone: sistem paylaşım menüsü
-  if (webFileShare()) return TARGETS.filter(t => ['copy', 'wa', 'ig', 'save', 'more'].indexOf(t.id) >= 0); // iPhone ana ekran / Safari
+  if (webFileShare()) return TARGETS.filter(t => ['copy', 'wa', 'wast', 'ig', 'sms', 'more'].indexOf(t.id) >= 0); // iPhone ana ekran / Safari
   return TARGETS.filter(t => ['copy', 'wa', 'save'].concat(navigator.share ? ['more'] : []).indexOf(t.id) >= 0); // önizleme
 }
 async function studio(o) {
@@ -1580,6 +1580,12 @@ function copyFallback(text) {
 }
 // Önizleme / tarayıcı: her şey dokunma anında, beklemeden yapılır
 function stGoWeb(id, text) {
+  // Bağlantı kartı: WhatsApp/Mesajlar yalnız yazı + bağlantı alır, kartı WhatsApp kendisi oluşturur
+  if (ST.as === 'link' && SITE_URL && (id === 'wa' || id === 'sms' || id === 'tg')) {
+    const url = id === 'wa' ? waLink(text) : id === 'sms' ? 'sms:&body=' + encodeURIComponent(text) : 'https://t.me/share/url?url=' + encodeURIComponent(inviteLink() || SITE_URL) + '&text=' + encodeURIComponent(text);
+    if (id === 'sms') location.href = url; else window.open(url, '_blank', 'noopener');
+    return;
+  }
   if (id === 'copy') {
     try { navigator.clipboard.writeText(text).then(() => toast('Kopyalandı'), () => copyFallback(text)); } catch (e) { copyFallback(text); }
     return;
@@ -1589,7 +1595,7 @@ function stGoWeb(id, text) {
     navigator.share({ files: [ST.file] }).then(() => { window.__waText = text; openSheet(tr('Son adım: mesajı gönder'), '<p class="sub">' + tr('Resim gitti. Şimdi uygulama önerisini ve arkadaş kodunu da aynı sohbete gönder.') + '</p><button class="btn wa block" data-act="waStep2">' + WA_ICON + '<span>' + tr('Mesajı gönder') + '</span></button>'); }).catch(() => {});
     return;
   }
-  if (id === 'ig' && (ST.sfile || ST.file)) { navigator.share({ files: [ST.sfile || ST.file] }).catch(() => {}); return; }
+  if ((id === 'ig' || id === 'wast') && (ST.sfile || ST.file)) { navigator.share({ files: [ST.sfile || ST.file] }).catch(() => {}); return; }
   if (id === 'more' && ST.file && navigator.canShare && navigator.canShare({ files: [ST.file] })) { navigator.share({ files: [ST.file], text: text }).catch(() => {}); return; }
   if (id === 'more' && navigator.share) { navigator.share({ text: text }).catch(() => {}); return; }
   if (id === 'wa' && !webFileShare()) {
