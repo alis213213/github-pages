@@ -1147,7 +1147,7 @@ function viewGecmis() {
 const SUPPORT_EMAIL = 'the.ozer2000@gmail.com';
 const STORE_URL = '';
 // Tanıtım sayfası (site/ klasörü). Doluysa WhatsApp'a büyük resimli bağlantı kartı gider. Örn: 'https://kullaniciadin.github.io/'
-let SITE_URL = '';
+let SITE_URL = 'https://alis213213.github.io/github-pages/';
 if (!SITE_URL && /\.github\.io$/.test(location.hostname)) SITE_URL = location.origin + (location.pathname.indexOf('/app/') >= 0 ? location.pathname.slice(0, location.pathname.indexOf('/app/') + 1) : '/');
 const HAS_EZAN = false, EZAN_FILE = 'ezan.mp3';
 const plug = n => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[n];
@@ -1525,7 +1525,7 @@ function visibleTargets() {
   if (isAndroidApp() && APPS) return TARGETS.filter(t => !t.pkg || APPS[t.pkg] || (t.pkg === 'com.whatsapp' && APPS['com.whatsapp.w4b'])).filter(t => t.id !== 'save');
   if (isNativeApp()) return TARGETS.filter(t => ['copy', 'wa', 'ig', 'sms', 'more'].indexOf(t.id) >= 0); // iPhone: sistem paylaşım menüsü
   if (webFileShare()) return TARGETS.filter(t => ['copy', 'wa', 'wast', 'ig', 'sms', 'tg', 'more'].indexOf(t.id) >= 0); // iPhone ana ekran / Safari
-  return TARGETS.filter(t => ['copy', 'wa', 'save'].concat(navigator.share ? ['more'] : []).indexOf(t.id) >= 0); // önizleme
+  return TARGETS.filter(t => (SITE_URL ? ['copy', 'wa', 'sms', 'tg', 'save'] : ['copy', 'wa', 'save']).concat(navigator.share ? ['more'] : []).indexOf(t.id) >= 0); // önizleme (Claude içi)
 }
 async function studio(o) {
   ST = { code: !!o.code, kinds: o.kinds, k: 0, theme: ST && ST.theme || 'gece', friend: o.friend || null, intro: o.intro || '', title: o.title || tr('Paylaş'), as: SITE_URL ? (ST && ST.as || 'link') : 'img' };
@@ -1583,7 +1583,7 @@ function stGoWeb(id, text) {
   // Bağlantı kartı: WhatsApp/Mesajlar yalnız yazı + bağlantı alır, kartı WhatsApp kendisi oluşturur
   if (ST.as === 'link' && SITE_URL && (id === 'wa' || id === 'sms' || id === 'tg')) {
     const url = id === 'wa' ? waLink(text) : id === 'sms' ? 'sms:&body=' + encodeURIComponent(text) : 'https://t.me/share/url?url=' + encodeURIComponent(inviteLink() || SITE_URL) + '&text=' + encodeURIComponent(text);
-    if (id === 'sms') location.href = url; else window.open(url, '_blank', 'noopener');
+    const w = window.open(url, '_blank', 'noopener'); if (!w && id === 'sms') { try { location.href = url; } catch (e) {} }
     return;
   }
   if (ST.as === 'link' && SITE_URL && id === 'more' && navigator.share) { navigator.share({ text: text }).catch(() => {}); return; }
