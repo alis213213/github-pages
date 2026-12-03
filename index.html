@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaza ve Oruç Takip – Kaza namazlarını birlikte bitirelim</title>
+<meta name="description" content="Kaza namazı ve oruç borcunu hesapla, kıldıkça sayının düştüğünü gör, her vakitte hatırlatma al. Ücretsiz.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kaza ve Oruç Takip">
+<meta property="og:title" content="Kaza namazlarını birlikte bitirelim">
+<meta property="og:description" content="Kaza ve Oruç Takip · Borcunu hesapla, kıldıkça düşür, her vakitte hatırlatma al. Ücretsiz.">
+<meta property="og:url" content="https://alis213213.github.io/github-pages/">
+<meta property="og:image" content="https://alis213213.github.io/github-pages/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kaza ve Oruç Takip uygulaması">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F2A44">
+<style>
+:root{--ink:#1F2A44;--gold:#C9A24B;--bg:#F7F3EA;--muted:#5B6480}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font:700 20px Georgia,serif}
+.mark{width:48px;height:48px;border-radius:14px;background:var(--ink);display:grid;place-items:center}
+.mark svg{width:26px;height:26px;fill:#D8B45E}
+.hero{background:linear-gradient(135deg,#1F2A44,#2D3C60);color:#F7F3EA;border-radius:24px;padding:24px}
+.hero small{color:#D8B45E;font-weight:700}
+.hero b{display:block;font:600 56px Georgia,serif;margin:6px 0}
+h1{font:700 32px/1.15 Georgia,serif;margin:0}
+p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
+.inv{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:16px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;border:0;width:100%;cursor:pointer}
+.pri{background:var(--ink);color:#fff}.sec{background:#fff;color:var(--ink);border:1px solid #E5DCC4}
+ul{margin:0;padding-left:20px;color:var(--muted);line-height:1.8}
+.code{font-family:ui-monospace,monospace;background:#F1E6C8;padding:8px 10px;border-radius:10px;word-break:break-all;font-size:14px}
+footer{font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="mark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>Kaza ve Oruç Takip</div>
+  <div class="inv" id="inv" hidden><b id="invName"></b> seni davet etti. "Hemen dene"ye bas; uygulama açılınca otomatik arkadaş olarak eklenir.<div class="code" id="invCode" style="margin-top:10px"></div><button class="btn sec" id="copy" style="margin-top:10px">Kodu kopyala</button></div>
+  <div class="hero"><small>Kalan kaza namazı</small><b>5.842</b><span>Her kazada sayı azalır</span></div>
+  <h1>Kaza namazlarını birlikte bitirelim</h1>
+  <p>Kılamadığın namazları ve tutamadığın oruçları hesapla, kıldıkça sayının düştüğünü gör, hangi tarihte biteceğini öğren.</p>
+  <ul><li>Borcunu hesapla</li><li>Tek dokunuşla işle</li><li>Her vakitte hatırlatma</li><li>Arkadaşlarınla birlikte takip et</li></ul>
+  <a class="btn pri" id="try" href="app/">Hemen dene (ücretsiz)</a>
+  <a class="btn sec" id="play" href="PLAY_ADRESI" hidden>Google Play'den indir</a>
+  <p style="font-size:14px">iPhone'da: açılan sayfada <b>Paylaş</b> → <b>Ana Ekrana Ekle</b> ile uygulama gibi kullan.</p>
+  <footer>Ücretsiz · Kayıtların yalnızca telefonunda tutulur · <a href="privacy.html">Gizlilik</a></footer>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), k = q.get('k') || '';
+  if (k) document.getElementById('try').href = 'app/?k=' + encodeURIComponent(k);
+  var pl = document.getElementById('play'); if (pl.getAttribute('href').indexOf('http') === 0) pl.hidden = false;
+  var m = k.match(/^KZT2\.[a-z0-9]{6,16}~([^~\s]{0,30})~/);
+  if (m) {
+    document.getElementById('inv').hidden = false;
+    document.getElementById('invName').textContent = (m[1] || 'Bir arkadaşın').replace(/_/g, ' ');
+    document.getElementById('invCode').textContent = k;
+    document.getElementById('copy').onclick = function () { navigator.clipboard.writeText(k).then(function () { document.getElementById('copy').textContent = 'Kopyalandı'; }); };
+  }
+})();
+</script>
+</body>
+</html>
