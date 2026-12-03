@@ -306,7 +306,7 @@ details.manual[open]{display:flex;flex-direction:column;gap:10px}
 .stsw .sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
 .stapps{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 4px;margin:0 -16px;padding-left:16px;padding-right:16px;border-top:1px solid var(--line);scrollbar-width:none}
 .stapps::-webkit-scrollbar{display:none}
-.stapp{flex:0 0 auto;width:72px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink)}
+.stapp{flex:0 0 auto;width:72px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .stapp .ai{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;overflow:hidden}
 .stapp .ai svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .stapp .ai img{width:60px;height:60px}
@@ -1546,7 +1546,10 @@ function renderStudio() {
     const real = APPS && t.pkg && (APPS[t.pkg] || (t.pkg === 'com.whatsapp' && APPS['com.whatsapp.w4b']));
     const icon = real && real.icon && t.id !== 'wast' ? '<img alt="" src="data:image/png;base64,' + real.icon + '">' : '<svg viewBox="0 0 24 24" aria-hidden="true">' + t.i + '</svg>';
     const inner = '<span class="ai" style="background:' + t.bg + ';color:' + t.fg + '">' + icon + '</span><small>' + t.n + '</small>';
-    if (false) return '<a class="stapp" id="stwa" href="' + waLink(shareMsg(ST.kinds[ST.k], ST.friend)) + '" target="_blank" rel="noopener" data-act="stWaWeb">' + inner + '</a>';
+    if (SITE_URL && !isNativeApp() && ['wa', 'sms', 'tg'].indexOf(t.id) >= 0) {
+      const L = shareLink(), u = t.id === 'wa' ? 'https://wa.me/?text=' + encodeURIComponent(L) : t.id === 'sms' ? 'sms:?&body=' + encodeURIComponent(L) : 'https://t.me/share/url?url=' + encodeURIComponent(L);
+      return '<a class="stapp" href="' + u + '"' + (t.id === 'sms' ? '' : ' target="_blank"') + ' rel="noopener">' + inner + '</a>';
+    }
     return '<button class="stapp" data-act="stGo" data-v="' + t.id + '">' + inner + '</button>';
   }).join('') + '</div>';
   openSheet(ST.title, (ST.intro ? '<p class="sub" style="margin:0">' + ST.intro + '</p>' : '') + '<div class="stwrap"><div class="stcards" id="stcards">' + imgs + '</div></div>' + tabs + sw + apps +
