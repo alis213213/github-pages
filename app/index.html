@@ -1495,7 +1495,15 @@ function storyOf(sq, T) {
   return c;
 }
 const inviteLink = () => SITE_URL ? SITE_URL + 'app/?k=' + encodeURIComponent(myCode()) : '';
-const shareLink = () => SITE_URL ? (ST && ST.code ? inviteLink() : SITE_URL + 'app/') : '';
+const CARD_PAGES = ['ilerleme', 'bugun', 'davet', 'yil', 'destek'];
+const shareLink = () => {
+  if (!SITE_URL) return '';
+  const k = ST && ST.kinds[ST.k], th = ST && ST.theme;
+  const base = k && CARD_PAGES.indexOf(k) >= 0 && THEMES[th] ? SITE_URL + 'p/' + k + '-' + th + '/' : SITE_URL + 'app/';
+  return base + (ST && ST.code ? '?k=' + encodeURIComponent(myCode()) : '');
+};
+const shareHref = id => { const L = shareLink(); return id === 'wa' ? 'https://wa.me/?text=' + encodeURIComponent(L) : id === 'sms' ? 'sms:?&body=' + encodeURIComponent(L) : 'https://t.me/share/url?url=' + encodeURIComponent(L); };
+function stLinks() { document.querySelectorAll('a.stapp[data-t]').forEach(a => { a.href = shareHref(a.dataset.t); }); }
 const appRef = () => inviteLink() || STORE_URL || tr('Google Play\'de "Kaza ve Oruç Takip" diye arat.');
 function shareMsg(kind, f) {
   const t = totals(), n = todayCounts().p, link = inviteLink() || STORE_URL;
@@ -1556,8 +1564,7 @@ function renderStudio() {
     const icon = real && real.icon && t.id !== 'wast' ? '<img alt="" src="data:image/png;base64,' + real.icon + '">' : '<svg viewBox="0 0 24 24" aria-hidden="true">' + t.i + '</svg>';
     const inner = '<span class="ai" style="background:' + t.bg + ';color:' + t.fg + '">' + icon + '</span><small>' + t.n + '</small>';
     if (SITE_URL && !isNativeApp() && ['wa', 'sms', 'tg'].indexOf(t.id) >= 0) {
-      const L = shareLink(), u = t.id === 'wa' ? 'https://wa.me/?text=' + encodeURIComponent(L) : t.id === 'sms' ? 'sms:?&body=' + encodeURIComponent(L) : 'https://t.me/share/url?url=' + encodeURIComponent(L);
-      return '<a class="stapp" href="' + u + '"' + (t.id === 'sms' ? '' : ' target="_blank"') + ' rel="noopener">' + inner + '</a>';
+      return '<a class="stapp" data-t="' + t.id + '" href="' + shareHref(t.id) + '"' + (t.id === 'sms' ? '' : ' target="_blank"') + ' rel="noopener">' + inner + '</a>';
     }
     return '<button class="stapp" data-act="stGo" data-v="' + t.id + '">' + inner + '</button>';
   }).join('') + '</div>';
@@ -1572,7 +1579,7 @@ function stScroll() {
     const sc = $('#stcards'); if (!sc || !ST) return;
     const mid = sc.scrollLeft + sc.clientWidth / 2; let best = 0, bd = 1e9;
     Array.prototype.forEach.call(sc.children, (f, i) => { const d = Math.abs(f.offsetLeft + f.clientWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
-    if (best !== ST.k) { ST.k = best; if (!isNativeApp()) { stPrep(); const a = $('#stwa'); if (a) a.href = waLink(shareMsg(ST.kinds[ST.k], ST.friend)); } document.querySelectorAll('.stseg button').forEach((b, i) => b.setAttribute('aria-pressed', i === best)); Array.prototype.forEach.call(sc.children, (f, i) => f.classList.toggle('on', i === best)); }
+    if (best !== ST.k) { ST.k = best; if (!isNativeApp()) { stPrep(); const a = $('#stwa'); if (a) a.href = waLink(shareMsg(ST.kinds[ST.k], ST.friend)); stLinks(); } document.querySelectorAll('.stseg button').forEach((b, i) => b.setAttribute('aria-pressed', i === best)); Array.prototype.forEach.call(sc.children, (f, i) => f.classList.toggle('on', i === best)); }
   }, 80);
 }
 let DLP = null;
