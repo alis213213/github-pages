@@ -12,6 +12,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kaza ve Oruç Takip">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kaza ve Oruç Takip">
+<meta property="og:title" content="Kaza ve Oruç Takip">
+<meta property="og:description" content="Kaza namazlarını birlikte bitirelim · Ücretsiz uygulama">
+<meta property="og:url" content="https://alis213213.github.io/github-pages/app/">
+<meta property="og:image" content="https://alis213213.github.io/github-pages/og2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1485,8 +1494,8 @@ function storyOf(sq, T) {
   txt(g, STORE_URL ? tr('Google Play\'de') : tr('Google Play\'de "Kaza ve Oruç Takip" diye arat'), 540, 1560, T[4], 38, '600', SANS, 940);
   return c;
 }
-const inviteLink = () => SITE_URL ? SITE_URL + '?k=' + encodeURIComponent(myCode()) : '';
-const shareLink = () => SITE_URL ? (ST && ST.code ? inviteLink() : SITE_URL) : '';
+const inviteLink = () => SITE_URL ? SITE_URL + 'app/?k=' + encodeURIComponent(myCode()) : '';
+const shareLink = () => SITE_URL ? (ST && ST.code ? inviteLink() : SITE_URL + 'app/') : '';
 const appRef = () => inviteLink() || STORE_URL || tr('Google Play\'de "Kaza ve Oruç Takip" diye arat.');
 function shareMsg(kind, f) {
   const t = totals(), n = todayCounts().p, link = inviteLink() || STORE_URL;

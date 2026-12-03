@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="Kaza ve Oruç Takip">
 <script>
 // Ana ekrandan (uygulama olarak) açıldıysa doğrudan uygulamaya geç
-if (navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) location.replace('app/' + location.search);
+location.replace('app/' + location.search);
 </script>
 <style>
 :root{--ink:#1F2A44;--gold:#C9A24B;--bg:#F7F3EA;--muted:#5B6480}
