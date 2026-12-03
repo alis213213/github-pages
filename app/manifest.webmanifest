@@ -1,10 +1,11 @@
 {
  "name": "Kaza ve Oruç Takip",
- "short_name": "Kaza Takip",
+ "short_name": "Kaza ve Oruç Takip",
  "lang": "tr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
+ "id": "./",
  "orientation": "portrait",
  "background_color": "#F7F3EA",
  "theme_color": "#1F2A44",
