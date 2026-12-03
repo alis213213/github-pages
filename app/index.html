@@ -1500,7 +1500,7 @@ const shareLink = () => {
   if (!SITE_URL) return '';
   const k = ST && ST.kinds[ST.k], th = ST && ST.theme;
   const base = k && CARD_PAGES.indexOf(k) >= 0 && THEMES[th] ? SITE_URL + 'p/' + k + '-' + th + '/' : SITE_URL + 'app/';
-  return base + (ST && ST.code ? '?k=' + encodeURIComponent(myCode()) : '');
+  return base + '?v=3' + (ST && ST.code ? '&k=' + encodeURIComponent(myCode()) : '');
 };
 const shareHref = id => { const L = shareLink(); return id === 'wa' ? 'https://wa.me/?text=' + encodeURIComponent(L) : id === 'sms' ? 'sms:?&body=' + encodeURIComponent(L) : 'https://t.me/share/url?url=' + encodeURIComponent(L); };
 function stLinks() { document.querySelectorAll('a.stapp[data-t]').forEach(a => { a.href = shareHref(a.dataset.t); }); }
