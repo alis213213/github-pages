@@ -17,7 +17,7 @@
 <meta property="og:title" content="Kaza ve Oruç Takip">
 <meta property="og:description" content="Kaza namazlarını birlikte bitirelim · Ücretsiz uygulama">
 <meta property="og:url" content="https://alis213213.github.io/github-pages/app/">
-<meta property="og:image" content="https://alis213213.github.io/github-pages/p/davet-gece/kart.jpg">
+<meta property="og:image" content="https://alis213213.github.io/github-pages/p/davet-gece/kart6.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -1496,7 +1496,7 @@ const shareLink = () => {
   if (!SITE_URL) return '';
   const k = ST && ST.kinds[ST.k], th = ST && ST.theme;
   const base = k && CARD_PAGES.indexOf(k) >= 0 && THEMES[th] ? SITE_URL + 'p/' + k + '-' + th + '/' : SITE_URL + 'app/';
-  return base + '?v=5' + (ST && ST.code ? '&k=' + encodeURIComponent(myCode()) : '');
+  return base + '?v=6' + (ST && ST.code ? '&k=' + encodeURIComponent(myCode()) : '');
 };
 const shareHref = id => { const L = shareLink(); return id === 'wa' ? 'https://wa.me/?text=' + encodeURIComponent(L) : id === 'sms' ? 'sms:?&body=' + encodeURIComponent(L) : 'https://t.me/share/url?url=' + encodeURIComponent(L); };
 function stLinks() { document.querySelectorAll('a.stapp[data-t]').forEach(a => { a.href = shareHref(a.dataset.t); }); }
